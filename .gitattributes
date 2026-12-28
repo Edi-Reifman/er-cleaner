@@ -11,3 +11,5 @@ tests export-ignore
 README.md export-ignore
 scripts/test.sh export-ignore
 scripts/pack.sh export-ignore
+ER-Cleaner.zip export-ignore
+*.zip binary

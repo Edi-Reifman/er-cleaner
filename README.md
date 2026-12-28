@@ -12,14 +12,14 @@
 
 На снимках тестовые данные.
 
-**[Скачать ER-Cleaner.zip](https://github.com/Edi-Reifman/er-cleaner/releases/latest/download/ER-Cleaner.zip)**. Внутри есть «Инструкция.html» со всеми командами.
+**[Скачать ER-Cleaner.zip](https://github.com/Edi-Reifman/er-cleaner/raw/main/ER-Cleaner.zip)**. Внутри есть «Инструкция.html» со всеми командами.
 
 ## Быстрая установка
 
 Если инструменты Apple уже стоят, одна команда скачает программу, создаст сертификат, установит её и откроет настройки доступа:
 
 ```bash
-cd ~/Downloads && curl -fL -o ER-Cleaner.zip https://github.com/Edi-Reifman/er-cleaner/releases/latest/download/ER-Cleaner.zip && ditto -x -k ER-Cleaner.zip . && cd ER-Cleaner && bash scripts/make-cert.sh && bash install.sh && bash scripts/access.sh
+cd ~/Downloads && curl -fL -o ER-Cleaner.zip https://github.com/Edi-Reifman/er-cleaner/raw/main/ER-Cleaner.zip && ditto -x -k ER-Cleaner.zip . && cd ER-Cleaner && bash scripts/make-cert.sh && bash install.sh && bash scripts/access.sh
 ```
 
 Обновить программу позже можно командами из раздела «Обновление».
@@ -170,7 +170,7 @@ bash uninstall.sh
 ```bash
 bash scripts/test.sh     # проверка ядра удаления
 bash scripts/build.sh    # сборка в папку build без установки
-bash scripts/pack.sh     # архив для скачивания
+bash scripts/pack.sh     # обновить ER-Cleaner.zip из последнего коммита
 ```
 
 | Файл | Что внутри |

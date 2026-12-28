@@ -1,7 +1,6 @@
 #!/bin/bash
-# Архив для скачивания из последнего коммита: build/ER-Cleaner.zip
+# Архив для скачивания из последнего коммита: ER-Cleaner.zip
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p build
-git archive --format=zip --prefix=ER-Cleaner/ -o build/ER-Cleaner.zip HEAD
-echo "Готово: build/ER-Cleaner.zip"
+git archive --format=zip --prefix=ER-Cleaner/ -o ER-Cleaner.zip HEAD
+echo "Готово: ER-Cleaner.zip"
