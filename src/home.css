@@ -1,0 +1,44 @@
+/* Экран «Домашняя папка»: своя палитра, одинаковая в светлой и тёмной теме */
+.hf{--bg:#2B2C30;--panel:#222326;--line:#393A3F;--ink:#F3F3F4;--dim:#B4B5BA;--hot:#F07A54;--hotink:#1B1210;--track:#3D3E44;color-scheme:dark;
+  display:flex;flex-direction:column;height:100%;min-height:0;background:var(--panel);color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.hf .top{display:flex;align-items:center;gap:20px;padding:26px 40px 18px;flex:none}
+.hf .where{flex:1;min-width:0}
+.hf .where select{-webkit-appearance:none;appearance:none;font:700 28px/1.2 -apple-system,BlinkMacSystemFont,Inter,sans-serif;letter-spacing:-.015em;color:inherit;border:0;padding:0 26px 0 0;max-width:100%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B4B5BA' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 60%}
+.hf .where option{font-size:15px;background:#222326}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px;flex:none}
+.seg button{padding:7px 14px;border-radius:8px;color:var(--dim);font-weight:500}
+.seg button[aria-checked=true]{background:var(--track);color:var(--ink);font-weight:600}
+.hf .path{display:flex;flex-wrap:wrap;gap:4px 8px;padding:0 40px 14px;flex:none;color:var(--dim)}
+.hf .path button{color:var(--ink);font-weight:500}.hf .path .back{margin-right:10px}
+.hf .btn{border-radius:10px}.hf .link{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.hf .bottom{display:flex;align-items:center;gap:12px;padding:14px 40px;background:var(--bg);border-top:1px solid var(--line);flex:none}.hf .bottom>span{flex:1;font-weight:600}
+.hf input[type=checkbox]{width:18px;height:18px}
+.hf .body{flex:1;min-height:0;overflow:auto;padding:0 40px 28px}
+.sq{width:12px;height:12px;border-radius:3px;flex:none}
+/* по смыслу */
+.stack{display:flex;gap:3px;height:28px;border-radius:8px;overflow:hidden;margin-bottom:26px}.stack i{min-width:3px}
+.cols{display:grid;gap:28px;align-items:start}
+.col h2{font-size:15px;font-weight:600;display:flex;align-items:center;gap:9px}
+.col .sum{font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
+.col p{color:var(--dim);font-size:13px;min-height:38px;margin-bottom:10px}
+.line{display:flex;align-items:center;gap:11px;min-height:41px;width:100%;padding:5px 0;border-top:1px solid var(--line);line-height:1.2;text-align:left}
+.line .nm{flex:1;min-width:0;overflow-wrap:anywhere}.line .nm small{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.line .go{color:var(--dim);padding:8px 0 8px 6px;font-size:17px;line-height:1}
+.line[aria-current=true]{background:linear-gradient(90deg,transparent,var(--bg) 12px,var(--bg) calc(100% - 12px),transparent)}
+@media(max-width:999px){.cols{grid-template-columns:1fr!important}.col p{min-height:0}}
+/* кольцо */
+.ring{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr);gap:36px;flex:1;min-height:0;padding:0 40px}
+.ring .pie{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding-bottom:18px}
+.ring .disc{position:relative}
+.ring path{cursor:default;transition:opacity .15s}
+.ring .mid{position:absolute;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;overflow-wrap:anywhere}
+.ring .mid b{font-weight:600;line-height:1.2}.ring .mid strong{font-size:58px;line-height:1.1;letter-spacing:-.035em;white-space:nowrap}.ring .mid span{font-size:13px;line-height:1.35;color:var(--dim)}
+.ring .side{overflow:auto;min-height:0;padding-bottom:20px}
+/* пузыри */
+.bubbles{position:relative;flex:1;min-height:0;margin:0 40px 14px}
+.bub{position:absolute;border-radius:50%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;white-space:nowrap}
+.bub small{font-size:13px}
+.hf .bub[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
+.tick{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.info{display:flex;align-items:center;gap:14px;padding:12px 40px;border-top:1px solid var(--line);flex:none;min-height:66px}.info>div{flex:1;min-width:0}.info p{font-size:13px;color:var(--dim)}

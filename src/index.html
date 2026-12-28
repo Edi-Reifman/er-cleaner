@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>ER Cleaner</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css"><style>
+body{display:grid;grid-template-columns:184px 1fr;overflow:hidden}
+nav{padding:16px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+nav button{padding:8px 12px;border-radius:8px;font-weight:500}
+nav button[aria-selected=true]{background:var(--panel);box-shadow:0 0 0 1px var(--line);font-weight:600}
+#disk{margin-top:auto;padding:0 12px;display:grid;gap:7px}
+main{min-width:0;min-height:0;background:var(--panel);overflow:hidden}
+.view{display:flex;flex-direction:column;height:100%;min-height:0}
+.head{padding:22px 28px 18px;display:flex;align-items:flex-end;gap:12px;border-bottom:1px solid var(--line)}
+.head>div:first-child,.head>.grow{flex:1;min-width:0}
+.big{font-size:42px;line-height:1.05;font-weight:700;letter-spacing:-.025em}
+.scroll{overflow:auto;flex:1;min-height:0}
+.subs{display:flex;gap:22px;padding:0 28px;border-bottom:1px solid var(--line);flex:none}
+.subs button{padding:13px 0 11px;color:var(--dim);font-weight:500;border-bottom:2px solid transparent}
+.subs button[aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--hot)}
+.cat{border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:13px 28px;border-bottom:1px solid var(--line)}
+.cat .row{border:0}
+.row .t{flex:1;min-width:0;text-align:left}.row b{font-size:14px;font-weight:600}
+.t .cut{display:block}
+.items{padding:0 28px 12px 55px}
+.items label{display:flex;gap:10px;align-items:center;padding:4px 0}.items label .cut{flex:1}
+.tag{font-size:11px;color:var(--dim);box-shadow:inset 0 0 0 1px var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.tag.hot{color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot)}
+.banner{padding:10px 28px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex:none}.banner span{flex:1}
+.title{padding:20px 28px 8px;font-size:14px;font-weight:600}
+.split{display:grid;grid-template-columns:290px 1fr;flex:1;min-height:0}
+.split>div{min-height:0;min-width:0;display:flex;flex-direction:column}
+#side{border-right:1px solid var(--line)}
+.field{font:inherit;color:inherit;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);-webkit-user-select:text;user-select:text}
+#find{margin:14px}
+select.field{padding:7px 8px}
+.app{display:flex;gap:10px;align-items:center;width:100%;padding:7px 16px}
+.app img,.app .ph{width:32px;height:32px;flex:none}.app .ph{border-radius:8px;background:var(--track)}
+.app .cut{flex:1}.app[aria-selected=true]{background:var(--bg)}
+#detail .head{align-items:center;gap:16px}#detail .head img{width:56px;height:56px}#detail .scroll{padding:8px 0}
+h1{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.file{display:flex;gap:11px;align-items:center;padding:7px 28px}.file .cut{flex:1}
+.foot{padding:14px 28px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;flex:none}.foot>span{flex:1}
+.empty{margin:auto;max-width:380px;text-align:center;padding:24px;color:var(--dim)}.empty .btn{margin-top:14px;text-align:center}
+.group{border-bottom:1px solid var(--line);padding:9px 0}
+.photos{display:flex;flex-wrap:wrap;gap:12px;padding:8px 28px 12px}
+.photo{width:150px}.photo .pic{height:110px;border-radius:8px;background:var(--track) center/cover;margin-bottom:6px}
+.photo label{display:flex;gap:7px;align-items:center}
+#ask{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.42);display:grid;place-items:center}
+#ask>div{background:var(--panel);border-radius:12px;padding:22px;width:400px;box-shadow:0 18px 60px rgba(0,0,0,.35)}
+#ask h1{font-size:17px;margin-bottom:8px}#ask p{white-space:pre-line;max-height:260px;overflow:auto;overflow-wrap:anywhere}#ask footer{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+</style></head><body>
+<nav role="tablist" aria-label="Разделы"></nav><main></main>
+<div id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="ask-t"><div><h1 id="ask-t"></h1><p id="ask-p"></p><footer><button class="btn soft" id="ask-no">Отмена</button><button class="btn" id="ask-yes"></button></footer></div></div>
+<script src="logic.js"></script><script src="ui.js"></script><script src="home.js"></script></body></html>

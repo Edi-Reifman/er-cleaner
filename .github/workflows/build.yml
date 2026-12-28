@@ -1,0 +1,27 @@
+name: Сборка
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверка ядра
+        run: bash scripts/test.sh
+      - name: Сборка программы
+        run: bash scripts/build.sh build
+      - name: Проверка скриптов старым bash из macOS
+        run: for f in install.sh uninstall.sh scripts/*.sh; do /bin/bash -n "$f"; done
+      - name: Подпись и запуск
+        run: |
+          codesign --force --sign - "build/ER Cleaner.app"
+          codesign --verify --strict "build/ER Cleaner.app"
+          "build/ER Cleaner.app/Contents/MacOS/ERCleaner" & PID=$!
+          sleep 8
+          kill -0 $PID && kill $PID

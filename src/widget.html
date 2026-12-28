@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>ER Cleaner, виджет</title><link rel="stylesheet" href="style.css"><style>
+html,body{height:auto;overflow:hidden}body{background:var(--panel);width:340px}
+#w{padding:18px 18px 12px}
+h1{font-size:17px;letter-spacing:-.01em;margin-bottom:14px}h1.warn{color:var(--hot)}
+.disk{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.disk .big{font-size:38px;font-weight:700;letter-spacing:-.025em;line-height:1}
+.bar{height:14px;border-radius:7px}
+.btn{width:100%;text-align:center;margin:14px 0 6px}
+.r{display:grid;grid-template-columns:92px 1fr auto;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline}
+.r b{font-weight:600}.hot{color:var(--hot);font-weight:600}
+footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:11px;margin-top:2px}
+footer label{display:flex;gap:7px;align-items:center}
+</style></head><body><div id="w"><h1 id="h">ER Cleaner</h1>
+<div class="disk"><div><div class="big num" id="free">…</div><div class="dim" id="of"></div></div><button class="link" id="apps">Программы</button></div>
+<div class="bar" id="bar"><i style="width:0"></i></div><button class="btn" id="clean">Найти, что очистить</button>
+<div id="rows"></div>
+<footer><label id="login" hidden><input type="checkbox" id="auto"> Запускать при входе</label><button class="dim" id="exit">Завершить</button></footer></div>
+<script src="logic.js"></script><script>
+'use strict';
+const $ = s => document.querySelector(s);
+let timer = null, env = null, dev = [], live = false;
+const row = (name, text, val, hot) => {
+  const r = document.createElement('div'); r.className = 'r';
+  [['b', name, ''], ['span', text, 'dim cut'], ['span', val, 'num' + (hot ? ' hot' : '')]].forEach(([t, s, c]) => { const e = document.createElement(t); e.textContent = s; e.className = c; r.append(e); });
+  return r;
+};
+let speedText = 'Интернет', speeding = false;
+function speedRow() {
+  const r = row('', speedText, '');
+  if (!speeding) { const b = document.createElement('button'); b.className = 'link'; b.textContent = 'Измерить'; b.onclick = measureSpeed; r.lastChild.replaceWith(b); }
+  return r;
+}
+async function measureSpeed() {
+  speeding = true; speedText = 'Измеряю, 20 секунд…';
+  const r = await call('speed'), m = b => Math.round(b / 1e6);
+  speedText = r.ok ? m(r.down) + ' / ' + m(r.up) + ' Мбит/с' : 'Не удалось измерить'; speeding = false;
+}
+const rate = b => fmt(b) + '/с';
+function draw(s) {
+  const used = env.total ? 100 * (env.total - env.free) / env.total : 0, tight = env.total && used > 90;
+  $('#free').textContent = fmt(env.free); $('#of').textContent = 'свободно из ' + fmt(env.total);
+  $('#bar').className = 'bar' + (tight ? ' warn' : ''); $('#bar i').style.width = used + '%';
+  const b = s.battery, hasB = b.percent != null, lowB = hasB && b.percent <= 15 && !b.plugged;
+  const msg = tight ? 'На диске мало места' : s.mem.level >= 4 ? 'Памяти не хватает' : s.thermal >= 2 ? 'Mac перегревается' : lowB ? 'Пора зарядить Mac' : '';
+  $('#h').textContent = msg || 'Mac в порядке'; $('#h').className = msg ? 'warn' : '';
+  const heat = ['температура в норме', 'немного греется', 'сильно греется', 'перегрев'][s.thermal] || '';
+  const mins = Number(b.minutes), left = mins > 0 ? 'ещё ' + (mins >= 60 ? Math.floor(mins / 60) + ' ч ' : '') + mins % 60 + ' мин' : 'от батареи';
+  $('#rows').replaceChildren(...[
+    row('Память', s.heavy.name ? s.heavy.name + ', ' + fmt(s.heavy.bytes) : '', s.mem.total ? Math.round(100 * s.mem.used / s.mem.total) + '\u00a0%' : '', s.mem.level >= 2),
+    row('Процессор', heat, s.cpu < 0 ? '' : Math.round(s.cpu) + '\u00a0%', s.thermal >= 2),
+    hasB ? row('Батарея', b.charging ? 'заряжается' : b.plugged ? 'от сети' : left, Math.round(b.percent) + '\u00a0%', lowB) : null,
+    row('Сеть', '↑ ' + rate(s.net.up), '↓ ' + rate(s.net.down)), speedRow(),
+    ...dev.slice(0, 4).map((d, i) => row(i ? '' : 'Устройства', d.name, d.level < 0 ? '' : d.level + '\u00a0%', d.level >= 0 && d.level <= 20)),
+  ].filter(Boolean));
+  call('height', { h: Math.ceil($('#w').getBoundingClientRect().height) });
+}
+async function tick() {
+  if (!live) return;
+  try { env = await call('env'); draw(await call('stats')); } catch (e) { $('#h').textContent = 'Не удалось получить данные'; }
+  if (live) timer = setTimeout(tick, 2000);
+}
+function start() { if (live) return; live = true; clearTimeout(timer); tick(); call('devices').then(d => dev = d, () => {}); login(); }
+function stop() { live = false; clearTimeout(timer); }
+async function login(on) { const s = await call('login', on == null ? {} : { on }); $('#login').hidden = !s.supported; $('#auto').checked = s.on; }
+$('#auto').onchange = e => login(e.target.checked);
+$('#clean').onclick = () => call('open', { tab: 'clean' }); $('#apps').onclick = () => call('open', { tab: 'apps' }); $('#exit').onclick = () => call('exit');
+</script></body></html>
