@@ -1,3 +1,5 @@
+![ER Cleaner](docs/cover.png)
+
 # ER Cleaner
 
 Программа для Mac: чистит кэш и временные файлы, полностью удаляет программы, находит дубли и показывает, чем занят диск. Есть виджет в строке меню.
@@ -10,7 +12,19 @@
 
 На снимках тестовые данные.
 
-## Установка
+**[Скачать ER-Cleaner.zip](https://github.com/Edi-Reifman/er-cleaner/releases/latest/download/ER-Cleaner.zip)**. Внутри есть «Инструкция.html» со всеми командами.
+
+## Быстрая установка
+
+Если инструменты Apple уже стоят, одна команда скачает программу, создаст сертификат, установит её и откроет настройки доступа:
+
+```bash
+cd ~/Downloads && curl -fL -o ER-Cleaner.zip https://github.com/Edi-Reifman/er-cleaner/releases/latest/download/ER-Cleaner.zip && ditto -x -k ER-Cleaner.zip . && cd ER-Cleaner && bash scripts/make-cert.sh && bash install.sh && bash scripts/access.sh
+```
+
+Обновить программу позже можно командами из раздела «Обновление».
+
+## Установка по шагам
 
 Нужны macOS 11 или новее и бесплатные инструменты Apple. Откройте Терминал и выполните команды по порядку.
 
@@ -59,6 +73,8 @@ bash scripts/access.sh
 ```bash
 cd ~/Downloads/er-cleaner && git pull && bash install.sh
 ```
+
+Если ставили из архива, скачайте новый и снова запустите `bash install.sh`.
 
 С сертификатом из шага 3 разрешения сохраняются.
 
@@ -154,6 +170,7 @@ bash uninstall.sh
 ```bash
 bash scripts/test.sh     # проверка ядра удаления
 bash scripts/build.sh    # сборка в папку build без установки
+bash scripts/pack.sh     # архив для скачивания
 ```
 
 | Файл | Что внутри |

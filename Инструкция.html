@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ER Cleaner: установка и разрешения</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box;margin:0}
+body{background:#222326;color:#F3F3F4;font:17px/1.55 -apple-system,BlinkMacSystemFont,Inter,sans-serif;padding:56px 24px 96px}
+main{max-width:720px;margin:auto}h1{font-size:44px;line-height:1.1;letter-spacing:-.03em;margin-bottom:12px}h2{font-size:24px;letter-spacing:-.01em;margin:48px 0 10px}h3{font-size:17px;margin:26px 0 4px}
+p,li{color:#D6D7DB}ol{padding-left:22px;margin:10px 0}li{margin:4px 0}b{color:#F3F3F4}
+.cmd{display:flex;gap:12px;align-items:flex-start;background:#17181A;border:1px solid #393A3F;border-radius:10px;padding:13px 14px;margin:12px 0}
+.cmd code{flex:1;min-width:0;font:14px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#F3F3F4;-webkit-user-select:all;user-select:all}
+.cmd button{font:600 13px -apple-system,sans-serif;background:#3D3E44;color:#F3F3F4;border:0;border-radius:7px;padding:7px 11px;flex:none}.cmd button:hover{background:#5A5B62}
+button:focus-visible{outline:2px solid #F07A54;outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}td,th{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid #393A3F}th{border:0;color:#B4B5BA;font-weight:500}
+</style></head><body><main>
+<h1>Установка ER Cleaner</h1>
+<p>Команды копируйте по одной и вставляйте в Терминал. Открыть его можно через поиск: Cmd + пробел, «Терминал». Нужна macOS 11 или новее.</p>
+<h2>1. Инструменты Apple</h2>
+<p>Бесплатные, нужны один раз. Нажмите «Установить» и дождитесь окончания. Если они уже есть, macOS так и скажет.</p>
+<div class="cmd"><code>xcode-select --install</code></div>
+<h2>2. Папка с программой</h2>
+<p>Если распаковали архив не в «Загрузки», напишите <b>cd</b>, пробел и перетащите папку в окно Терминала.</p>
+<div class="cmd"><code>cd ~/Downloads/ER-Cleaner</code></div>
+<h2>3. Сертификат</h2>
+<p>Один раз. С ним macOS запомнит разрешения и не будет спрашивать их после обновлений. Если он уже есть, ничего не изменится.</p>
+<div class="cmd"><code>bash scripts/make-cert.sh</code></div>
+<h2>4. Установка</h2>
+<p>Если macOS спросит доступ к ключу, введите пароль от Mac и нажмите «Разрешать всегда».</p>
+<div class="cmd"><code>bash install.sh</code></div>
+<h2>5. Полный доступ к диску</h2>
+<p>Команда сбросит старое разрешение и откроет настройки и папку с программой.</p>
+<div class="cmd"><code>bash scripts/access.sh</code></div>
+<ol><li>Если ER Cleaner уже есть в списке, выделите его и нажмите «−».</li><li>Перетащите ER Cleaner из окна Finder в список.</li><li>Включите переключатель.</li><li>Вернитесь в Терминал и нажмите Enter.</li></ol>
+<p>Включить переключатель командой нельзя: macOS требует сделать это руками.</p>
+<h2>Остальные разрешения</h2>
+<table><tr><th>Что</th><th>Зачем</th></tr>
+<tr><td>Управление приложениями</td><td>Удалять другие программы</td></tr>
+<tr><td>Автоматизация: Finder</td><td>Убирать в Корзину файлы, которым нужен пароль</td></tr>
+<tr><td>Автоматизация: System Events</td><td>Показывать, что открывается при входе</td></tr>
+<tr><td>Уведомления</td><td>Предупреждать о нехватке места, памяти и заряда</td></tr></table>
+<p style="margin-top:14px">macOS спросит их сама, когда они понадобятся. Открыть все разделы настроек по очереди:</p>
+<div class="cmd"><code>bash scripts/access.sh all</code></div>
+<h2>Если что-то не работает</h2>
+<h3>Везде «Дать доступ», хотя переключатель включён</h3><p>Повторите шаг 5. Закрыть окно мало: программа остаётся в строке меню.</p>
+<h3>Открывается старая версия</h3><p>Номер версии виден в окне слева внизу.</p><div class="cmd"><code>pkill -x ERCleaner; open "/Applications/ER Cleaner.app"</code></div>
+<h3>Доступ пропадает после обновлений</h3><p>Проверьте подпись. Должно быть Authority=ER Cleaner Dev. Если написано Signature=adhoc, повторите шаги 3 и 4.</p><div class="cmd"><code>bash scripts/access.sh check</code></div>
+<h3>Начать с разрешениями заново</h3><div class="cmd"><code>bash scripts/access.sh reset</code></div>
+<h3>Удалить ER Cleaner</h3><div class="cmd"><code>bash uninstall.sh</code></div>
+<h2>Перед первой очисткой</h2>
+<p>«Очистка», следы в браузерах и содержимое Корзины удаляются <b>сразу и навсегда</b>. Программы и ваши файлы уходят в Корзину. Файл, удалённый из облачной папки, пропадёт и в самом облаке.</p>
+</main><script>
+for(const c of document.querySelectorAll('.cmd')){const b=document.createElement('button');b.textContent='Копировать';b.onclick=async()=>{const t=c.querySelector('code').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(c.querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy')}b.textContent='Готово';setTimeout(()=>b.textContent='Копировать',1500)};c.append(b)}
+</script></body></html>
